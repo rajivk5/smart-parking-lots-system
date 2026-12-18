@@ -55,12 +55,25 @@ const createParkingFloor = async (floorData) => {
   }
 };
 
-const getAllParkingFloors = async (parkingLotId) => {
+const getAllParkingFloors = async ({ parkingLotId, page, limit }) => {
   const filter = parkingLotId ? { parkingLotId } : {};
+  const sort = parkingLotId
+    ? { floorNumber: 1 }
+    : { floorNumber: 1, _id: 1 };
 
-  return await ParkingFloor.find(filter)
+  const floors = await ParkingFloor.find(filter)
     .populate("parkingLotId", "parkingLotCode name")
-    .sort({ floorNumber: 1 });
+    .sort(sort)
+    .skip((page - 1) * limit)
+    .limit(limit + 1)
+    .lean();
+
+  const hasMore = floors.length > limit;
+  if (hasMore) {
+    floors.pop();
+  }
+
+  return { data: floors, page, limit, hasMore };
 };
 
 module.exports = {

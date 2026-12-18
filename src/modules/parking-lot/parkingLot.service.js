@@ -15,12 +15,19 @@ const createParkingLot = async (parkingLotData) => {
     return parkingLot;
 };
 
-const getAllParkingLots = async () => {
-    const parkingLots = await ParkingLot.find().sort({
-        createdAt: -1,
-    });
+const getAllParkingLots = async ({ page, limit }) => {
+    const parkingLots = await ParkingLot.find()
+        .sort({ createdAt: -1, _id: -1 })
+        .skip((page - 1) * limit)
+        .limit(limit + 1)
+        .lean();
 
-    return parkingLots;
+    const hasMore = parkingLots.length > limit;
+    if (hasMore) {
+        parkingLots.pop();
+    }
+
+    return { data: parkingLots, page, limit, hasMore };
 };
 
 module.exports = {

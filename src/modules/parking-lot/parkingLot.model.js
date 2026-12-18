@@ -104,5 +104,6 @@ const parkingLotSchema = new mongoose.Schema(
 );
 
 parkingLotSchema.index({ location: "2dsphere" });
+parkingLotSchema.index({ createdAt: -1, _id: -1 });
 
 module.exports = mongoose.model("ParkingLot", parkingLotSchema);

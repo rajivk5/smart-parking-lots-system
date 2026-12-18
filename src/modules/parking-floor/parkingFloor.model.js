@@ -36,5 +36,6 @@ parkingFloorSchema.index(
     { parkingLotId: 1, floorNumber: 1 },
     { unique: true }
 );
+parkingFloorSchema.index({ floorNumber: 1, _id: 1 });
 
 module.exports = mongoose.model("ParkingFloor", parkingFloorSchema);

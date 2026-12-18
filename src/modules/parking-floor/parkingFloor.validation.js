@@ -22,6 +22,13 @@ const createParkingFloorSchema = Joi.object({
     .default(true),
 });
 
+const listParkingFloorsSchema = Joi.object({
+  parkingLotId: Joi.string().hex().length(24),
+  page: Joi.number().integer().min(1).default(1),
+  limit: Joi.number().integer().min(1).max(100).default(20),
+});
+
 module.exports = {
   createParkingFloorSchema,
+  listParkingFloorsSchema,
 };

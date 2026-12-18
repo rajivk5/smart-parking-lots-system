@@ -19,16 +19,19 @@ const createParkingFloor = async (req, res, next) => {
 
 const getAllParkingFloors = async (req, res, next) => {
   try {
-    const { parkingLotId } = req.query;
-
-    const floors = await parkingFloorService.getAllParkingFloors(
-      parkingLotId
+    const result = await parkingFloorService.getAllParkingFloors(
+      req.validatedQuery
     );
 
     return res.status(200).json({
       success: true,
       message: "Parking floors retrieved successfully",
-      data: floors,
+      data: result.data,
+      pagination: {
+        page: result.page,
+        limit: result.limit,
+        hasMore: result.hasMore,
+      },
     });
   } catch (error) {
     next(error);

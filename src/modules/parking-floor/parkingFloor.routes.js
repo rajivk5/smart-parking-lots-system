@@ -8,6 +8,7 @@ const validateRequest = require("../../middleware/validateRequest");
 
 const {
     createParkingFloorSchema,
+    listParkingFloorsSchema,
 } = require("./parkingFloor.validation");
 
 // Create parking floor
@@ -20,6 +21,7 @@ router.post(
 // Get all parking floors
 router.get(
     "/",
+    validateRequest(listParkingFloorsSchema, "query"),
     parkingFloorController.getAllParkingFloors
 );
 

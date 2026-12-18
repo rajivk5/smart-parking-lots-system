@@ -275,6 +275,20 @@ For active vehicle tracking, use a partial unique index to prevent multiple acti
 
 For parking spot occupancy, use a partial unique index on `parkingSpotId` for active tickets.
 
+### List API Pagination
+
+The parking lot and parking floor list endpoints accept `page` and `limit` query
+parameters. Both default to page 1 with 20 records and cap `limit` at 100.
+Parking floors can additionally be filtered by `parkingLotId`.
+
+```text
+GET /api/v1/parking-lots?page=1&limit=20
+GET /api/v1/parking-floors?parkingLotId=<id>&page=1&limit=20
+```
+
+List responses keep records in `data` and include `pagination` metadata
+(`page`, `limit`, and `hasMore`).
+
 ## 8. Parking Spot Allocation Algorithm
 
 ### Vehicle and Spot Compatibility
