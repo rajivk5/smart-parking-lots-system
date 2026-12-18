@@ -1,0 +1,41 @@
+
+const parkingFloorService = require("./parkingFloor.service");
+
+const createParkingFloor = async (req, res, next) => {
+  try {
+    const floor = await parkingFloorService.createParkingFloor(
+      req.body
+    );
+
+    return res.status(201).json({
+      success: true,
+      message: "Parking floor created successfully",
+      data: floor,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+const getAllParkingFloors = async (req, res, next) => {
+  try {
+    const { parkingLotId } = req.query;
+
+    const floors = await parkingFloorService.getAllParkingFloors(
+      parkingLotId
+    );
+
+    return res.status(200).json({
+      success: true,
+      message: "Parking floors retrieved successfully",
+      data: floors,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+module.exports = {
+  createParkingFloor,
+  getAllParkingFloors,
+};

@@ -1,14 +1,29 @@
-const express = require("express");
-const app = express();
+require('dotenv').config();
 
-app.use(express.json());
+const app = require('./app');
+const dbConnection = require('./config/database');
 
-app.get("/", (req, res) => {
-  res.json({
-    "message": "Home page",
-  });
-});
+const PORT = process.env.PORT || 3000;
 
-app.listen(3000, () => {
-  console.log("Server is running on port http://localhost/3000");
-});
+const startServer = async () => {
+  try {
+    await dbConnection();
+
+    const server = app.listen(PORT, () => {
+      console.log(`Server running on port ${PORT}`);
+    });
+
+    const shutdown = (signal) => {
+      console.log(`${signal} received, shutting down`);
+      server.close(() => process.exit(0));
+    };
+
+    process.on('SIGINT', () => shutdown('SIGINT'));
+    process.on('SIGTERM', () => shutdown('SIGTERM'));
+  } catch (error) {
+    console.error('Server failed to start:', error);
+    process.exit(1);
+  }
+};
+
+startServer();
