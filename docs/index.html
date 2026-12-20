@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Technical documentation for the Smart Parking Lot Management System.">
+  <title>Smart Parking System | Documentation</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#overview">
+      <span class="brand-mark">P</span>
+      <span><strong>Smart Parking</strong><small>Developer documentation</small></span>
+    </a>
+    <div class="nav-label">DOCUMENTATION</div>
+    <nav class="navigation">
+      <a class="nav-link active" href="#overview">Overview</a>
+      <a class="nav-link" href="#features">Features</a>
+      <a class="nav-link" href="#stack">Technology stack</a>
+      <a class="nav-link" href="#architecture">Project structure</a>
+      <a class="nav-link" href="#setup">Installation & setup</a>
+      <a class="nav-link" href="#api">API reference</a>
+      <a class="nav-link" href="#workflow">Parking workflow</a>
+      <a class="nav-link" href="#database">Database models</a>
+      <a class="nav-link" href="#rules">Business rules</a>
+      <a class="nav-link" href="#errors">Error handling</a>
+      <a class="nav-link" href="#testing">Testing</a>
+      <a class="nav-link" href="#roadmap">Future improvements</a>
+    </nav>
+    <div class="sidebar-footer">Node.js · Express · MongoDB</div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+      <span>PROJECT DOCUMENTATION</span>
+      <span class="version">API v1</span>
+    </header>
+
+    <section class="hero" id="overview">
+      <div class="eyebrow">BACKEND APPLICATION</div>
+      <h1>Smart Parking Lot<br><span>Management System</span></h1>
+      <p class="hero-copy">A backend system for managing parking facilities, allocating parking spots, tracking vehicle sessions, and calculating parking fees.</p>
+      <div class="hero-tags"><span>Node.js</span><span>Express.js</span><span>MongoDB</span><span>Mongoose</span></div>
+      <div class="hero-actions">
+        <a class="button primary" href="#setup">Get started <span>→</span></a>
+        <a class="button secondary" href="#api">Explore API</a>
+      </div>
+    </section>
+
+    <section class="content-section" id="features">
+      <div class="section-heading"><div><div class="eyebrow">CAPABILITIES</div><h2>Core features</h2></div><p>Organized modules cover the main parking lifecycle.</p></div>
+      <div class="feature-grid">
+        <article class="feature-card"><div class="feature-icon">01</div><h3>Parking lot management</h3><p>Create parking facilities, store location details, configure operating hours, and track spot counts.</p></article>
+        <article class="feature-card"><div class="feature-icon">02</div><h3>Floor management</h3><p>Organize parking spaces by floor and prevent duplicate floor numbers within a parking lot.</p></article>
+        <article class="feature-card"><div class="feature-icon">03</div><h3>Spot allocation</h3><p>Manage motorcycle, car, and bus spots with available, occupied, and maintenance statuses.</p></article>
+        <article class="feature-card"><div class="feature-icon">04</div><h3>Vehicle management</h3><p>Register vehicles and maintain vehicle details for parking operations.</p></article>
+        <article class="feature-card"><div class="feature-icon">05</div><h3>Parking operations</h3><p>Check vehicles in and out, generate tickets, calculate duration, and release spots.</p></article>
+        <article class="feature-card"><div class="feature-icon">06</div><h3>Fee configuration</h3><p>Configure hourly and daily rates, grace periods, and vehicle-specific parking fees.</p></article>
+      </div>
+    </section>
+
+    <section class="content-section" id="stack">
+      <div class="eyebrow">TOOLS & FRAMEWORKS</div><h2>Technology stack</h2>
+      <div class="table-wrap"><table><thead><tr><th>Technology</th><th>Purpose</th></tr></thead><tbody>
+        <tr><td><strong>Node.js</strong></td><td>JavaScript runtime for the backend</td></tr>
+        <tr><td><strong>Express.js</strong></td><td>HTTP server and routing framework</td></tr>
+        <tr><td><strong>MongoDB</strong></td><td>Document database</td></tr>
+        <tr><td><strong>Mongoose</strong></td><td>MongoDB schemas, models, and queries</td></tr>
+        <tr><td><strong>Joi</strong></td><td>Request payload validation</td></tr>
+        <tr><td><strong>dotenv</strong></td><td>Environment variable management</td></tr>
+        <tr><td><strong>Nodemon</strong></td><td>Automatic server restart during development</td></tr>
+      </tbody></table></div>
+    </section>
+
+    <section class="content-section" id="architecture">
+      <div class="eyebrow">CODE ORGANIZATION</div><h2>Project structure</h2>
+      <p class="section-intro">The application follows a modular structure. Each business module keeps its model, validation, service, controller, and routes together.</p>
+      <pre class="code-block"><code>smart-parking-system/
+├── src/
+│   ├── config/
+│   │   └── database.js
+│   ├── middleware/
+│   │   ├── errorHandler.js
+│   │   ├── notFound.js
+│   │   └── validateRequest.js
+│   ├── modules/
+│   │   ├── parking-lot/
+│   │   ├── parking-floor/
+│   │   ├── parking-spot/
+│   │   ├── vehicle/
+│   │   ├── parking-ticket/
+│   │   └── fee/
+│   ├── routes/
+│   │   └── index.js
+│   ├── utils/
+│   │   ├── asyncHandler.js
+│   │   ├── calculateDuration.js
+│   │   ├── createError.js
+│   │   └── generateTicket.js
+│   ├── app.js
+│   └── server.js
+├── .env
+├── .env.example
+├── .gitignore
+├── package.json
+└── README.md</code></pre>
+      <div class="info-grid">
+        <div class="info-card"><h3>Routes</h3><p>Define API endpoints and connect them to controllers.</p></div>
+        <div class="info-card"><h3>Controllers</h3><p>Handle HTTP requests and prepare responses.</p></div>
+        <div class="info-card"><h3>Services</h3><p>Contain business rules and database operations.</p></div>
+        <div class="info-card"><h3>Models</h3><p>Define MongoDB document structures and indexes.</p></div>
+      </div>
+    </section>
+
+    <section class="content-section" id="setup">
+      <div class="eyebrow">QUICK START</div><h2>Installation & setup</h2>
+      <h3>Prerequisites</h3>
+      <ul class="check-list"><li>Node.js and npm</li><li>MongoDB or MongoDB Atlas</li><li>Postman or another API client</li></ul>
+      <h3>1. Clone the repository</h3>
+      <pre class="code-block"><code>git clone &lt;repository-url&gt;
+cd smart-parking-system</code></pre>
+      <h3>2. Install dependencies</h3>
+      <pre class="code-block"><code>npm install</code></pre>
+      <h3>3. Configure environment variables</h3>
+      <p>Create a <code>.env</code> file in the project root.</p>
+      <pre class="code-block"><code>PORT=3000
+MONGO_URI=your_mongodb_connection_string
+NODE_ENV=development</code></pre>
+      <p class="callout warning"><strong>Security:</strong> Do not commit your real <code>.env</code> file or database credentials to source control.</p>
+      <h3>4. Start the application</h3>
+      <div class="command-grid">
+        <div><span class="command-label">Development</span><pre class="code-block"><code>npm run dev</code></pre></div>
+        <div><span class="command-label">Production</span><pre class="code-block"><code>npm start</code></pre></div>
+      </div>
+      <p>Default local server: <code>http://localhost:3000</code></p>
+    </section>
+
+    <section class="content-section" id="api">
+      <div class="section-heading"><div><div class="eyebrow">HTTP INTERFACE</div><h2>API reference</h2></div><span class="base-url">Base URL: /api/v1</span></div>
+      <p class="section-intro">All endpoints below are relative to <code>http://localhost:3000/api/v1</code>.</p>
+      <h3>Parking lots</h3>
+      <div class="table-wrap"><table><thead><tr><th>Method</th><th>Endpoint</th><th>Description</th></tr></thead><tbody>
+        <tr><td><span class="method post">POST</span></td><td><code>/parking-lots</code></td><td>Create a parking lot</td></tr>
+        <tr><td><span class="method get">GET</span></td><td><code>/parking-lots</code></td><td>Get all parking lots</td></tr>
+        <tr><td><span class="method get">GET</span></td><td><code>/parking-lots/:id</code></td><td>Get a parking lot by ID</td></tr>
+        <tr><td><span class="method patch">PATCH</span></td><td><code>/parking-lots/:id</code></td><td>Update a parking lot</td></tr>
+      </tbody></table></div>
+      <h3>Parking floors</h3>
+      <div class="table-wrap"><table><thead><tr><th>Method</th><th>Endpoint</th><th>Description</th></tr></thead><tbody>
+        <tr><td><span class="method post">POST</span></td><td><code>/parking-floors</code></td><td>Create a floor</td></tr>
+        <tr><td><span class="method get">GET</span></td><td><code>/parking-floors</code></td><td>Get all floors</td></tr>
+        <tr><td><span class="method get">GET</span></td><td><code>/parking-floors?parkingLotId=:id</code></td><td>Filter floors by parking lot</td></tr>
+        <tr><td><span class="method get">GET</span></td><td><code>/parking-floors/:id</code></td><td>Get a floor by ID</td></tr>
+      </tbody></table></div>
+      <h3>Parking spots</h3>
+      <div class="table-wrap"><table><thead><tr><th>Method</th><th>Endpoint</th><th>Description</th></tr></thead><tbody>
+        <tr><td><span class="method post">POST</span></td><td><code>/parking-spots</code></td><td>Create a parking spot</td></tr>
+        <tr><td><span class="method post">POST</span></td><td><code>/parking-spots/bulk</code></td><td>Create multiple spots</td></tr>
+        <tr><td><span class="method get">GET</span></td><td><code>/parking-spots</code></td><td>Get spots with optional filters</td></tr>
+        <tr><td><span class="method get">GET</span></td><td><code>/parking-spots/availability</code></td><td>Get available spots</td></tr>
+        <tr><td><span class="method patch">PATCH</span></td><td><code>/parking-spots/:id</code></td><td>Update a spot</td></tr>
+      </tbody></table></div>
+      <h3>Vehicles</h3>
+      <div class="table-wrap"><table><thead><tr><th>Method</th><th>Endpoint</th><th>Description</th></tr></thead><tbody>
+        <tr><td><span class="method post">POST</span></td><td><code>/vehicles</code></td><td>Register a vehicle</td></tr>
+        <tr><td><span class="method get">GET</span></td><td><code>/vehicles</code></td><td>Get all vehicles</td></tr>
+        <tr><td><span class="method get">GET</span></td><td><code>/vehicles/:id</code></td><td>Get a vehicle by ID</td></tr>
+      </tbody></table></div>
+      <h3>Parking operations</h3>
+      <div class="table-wrap"><table><thead><tr><th>Method</th><th>Endpoint</th><th>Description</th></tr></thead><tbody>
+        <tr><td><span class="method post">POST</span></td><td><code>/parking/check-in</code></td><td>Check in a vehicle and allocate a spot</td></tr>
+        <tr><td><span class="method post">POST</span></td><td><code>/parking/check-out</code></td><td>Complete a parking session</td></tr>
+        <tr><td><span class="method get">GET</span></td><td><code>/parking/tickets</code></td><td>Get parking tickets</td></tr>
+        <tr><td><span class="method get">GET</span></td><td><code>/parking/tickets/:ticketNumber</code></td><td>Get a ticket by ticket number</td></tr>
+      </tbody></table></div>
+      <h3>Fee configuration</h3>
+      <div class="table-wrap"><table><thead><tr><th>Method</th><th>Endpoint</th><th>Description</th></tr></thead><tbody>
+        <tr><td><span class="method get">GET</span></td><td><code>/fees</code></td><td>Get fee configurations</td></tr>
+        <tr><td><span class="method put">PUT</span></td><td><code>/fees</code></td><td>Create or update a fee configuration</td></tr>
+      </tbody></table></div>
+    </section>
+
+    <section class="content-section" id="workflow">
+      <div class="eyebrow">BUSINESS PROCESS</div><h2>Parking workflow</h2>
+      <p class="section-intro">A parking session starts when a vehicle checks in and ends after checkout and fee calculation.</p>
+      <div class="workflow">
+        <div class="workflow-step"><b>01</b><span>Vehicle arrives</span></div><i>↓</i>
+        <div class="workflow-step"><b>02</b><span>Validate vehicle</span></div><i>↓</i>
+        <div class="workflow-step"><b>03</b><span>Find a compatible available spot</span></div><i>↓</i>
+        <div class="workflow-step"><b>04</b><span>Reserve spot and generate ticket</span></div><i>↓</i>
+        <div class="workflow-step"><b>05</b><span>Vehicle parks</span></div><i>↓</i>
+        <div class="workflow-step"><b>06</b><span>Checkout and calculate fee</span></div><i>↓</i>
+        <div class="workflow-step final-step"><b>07</b><span>Complete ticket and release spot</span></div>
+      </div>
+    </section>
+
+    <section class="content-section" id="database">
+      <div class="eyebrow">DATA DESIGN</div><h2>Database models</h2>
+      <div class="table-wrap"><table><thead><tr><th>Model</th><th>Responsibility</th></tr></thead><tbody>
+        <tr><td><strong>ParkingLot</strong></td><td>Parking facility details, capacity, location, and availability count</td></tr>
+        <tr><td><strong>ParkingFloor</strong></td><td>Floor details belonging to a parking lot</td></tr>
+        <tr><td><strong>ParkingSpot</strong></td><td>Individual spot, vehicle category, and current status</td></tr>
+        <tr><td><strong>Vehicle</strong></td><td>Vehicle registration number and vehicle type</td></tr>
+        <tr><td><strong>ParkingTicket</strong></td><td>Parking session, assigned spot, check-in/out, and payment status</td></tr>
+        <tr><td><strong>FeeConfiguration</strong></td><td>Rates and fee rules for each vehicle type</td></tr>
+      </tbody></table></div>
+      <h3>Relationship overview</h3>
+      <pre class="code-block relationship"><code>ParkingLot
+  └── ParkingFloor
+        └── ParkingSpot
+
+Vehicle
+  └── ParkingTicket
+        └── ParkingSpot
+
+FeeConfiguration
+  └── Vehicle Type</code></pre>
+    </section>
+
+    <section class="content-section" id="rules">
+      <div class="eyebrow">APPLICATION LOGIC</div><h2>Business rules</h2>
+      <div class="rule-list">
+        <div><span class="rule-number">01</span><p>A vehicle can only be assigned a spot compatible with its vehicle type.</p></div>
+        <div><span class="rule-number">02</span><p>A vehicle cannot have more than one active parking ticket at a time.</p></div>
+        <div><span class="rule-number">03</span><p>A parking spot cannot be allocated if it is occupied or under maintenance.</p></div>
+        <div><span class="rule-number">04</span><p>Check-in and check-out operations use database transactions to keep related records consistent.</p></div>
+        <div><span class="rule-number">05</span><p>Parking availability is synchronized with parking spot records.</p></div>
+        <div><span class="rule-number">06</span><p>Parking fees are calculated using the configured vehicle-specific rates and grace period.</p></div>
+      </div>
+      <div class="callout warning"><strong>MongoDB requirement:</strong> Multi-document transactions require MongoDB Atlas or a local replica set. A standalone MongoDB server does not support these transactions.</div>
+      <h3>Parking spot statuses</h3>
+      <div class="status-row"><span class="status available">AVAILABLE</span><span>Spot can be allocated.</span></div>
+      <div class="status-row"><span class="status occupied">OCCUPIED</span><span>Spot is assigned to a vehicle.</span></div>
+      <div class="status-row"><span class="status maintenance">MAINTENANCE</span><span>Spot is temporarily unavailable.</span></div>
+    </section>
+
+    <section class="content-section" id="errors">
+      <div class="eyebrow">API RESPONSES</div><h2>Error handling</h2>
+      <p class="section-intro">Joi validates incoming request data. Centralized middleware formats errors and handles unmatched routes.</p>
+      <div class="table-wrap"><table><thead><tr><th>Status</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td><code>200</code></td><td>Request successful</td></tr>
+        <tr><td><code>201</code></td><td>Resource created</td></tr>
+        <tr><td><code>400</code></td><td>Invalid request or validation error</td></tr>
+        <tr><td><code>404</code></td><td>Resource not found</td></tr>
+        <tr><td><code>409</code></td><td>Duplicate or conflicting resource</td></tr>
+        <tr><td><code>500</code></td><td>Internal server error</td></tr>
+      </tbody></table></div>
+    </section>
+
+    <section class="content-section" id="testing">
+      <div class="eyebrow">QUALITY CHECKS</div><h2>Testing checklist</h2>
+      <p class="section-intro">Use Postman to verify the endpoints in dependency order.</p>
+      <div class="test-list">
+        <label><input type="checkbox"> Create a parking lot</label>
+        <label><input type="checkbox"> Create parking floors</label>
+        <label><input type="checkbox"> Create parking spots</label>
+        <label><input type="checkbox"> Configure parking fees</label>
+        <label><input type="checkbox"> Register a vehicle</label>
+        <label><input type="checkbox"> Check in a vehicle and verify the ticket</label>
+        <label><input type="checkbox"> Check out the vehicle</label>
+        <label><input type="checkbox"> Verify the spot and availability count were updated</label>
+        <label><input type="checkbox"> Test invalid payloads and duplicate records</label>
+        <label><input type="checkbox"> Test unavailable spots and repeated check-in</label>
+      </div>
+      <p class="callout">Payment is currently simulated. Checkout marks the ticket as paid; no external payment gateway is integrated.</p>
+    </section>
+
+    <section class="content-section" id="roadmap">
+      <div class="eyebrow">NEXT STEPS</div><h2>Future improvements</h2>
+      <div class="roadmap-grid">
+        <div>Authentication and role-based access control</div>
+        <div>Payment gateway integration</div>
+        <div>Automated unit and integration tests</div>
+        <div>Real-time availability with WebSockets</div>
+        <div>Pagination and advanced filtering</div>
+        <div>Parking reservations</div>
+        <div>Admin dashboard and reporting</div>
+        <div>Deployment and production monitoring</div>
+      </div>
+    </section>
+
+    <footer class="footer"><strong>Smart Parking Lot Management System</strong><span>Built with Node.js, Express.js, and MongoDB.</span></footer>
+  </main>
+  <script>
+    const sidebar = document.getElementById('sidebar');
+    const menuToggle = document.getElementById('menuToggle');
+    menuToggle.addEventListener('click', () => sidebar.classList.toggle('open'));
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        document.querySelectorAll('.nav-link').forEach(item => item.classList.remove('active'));
+        link.classList.add('active');
+        sidebar.classList.remove('open');
+      });
+    });
+    const sections = document.querySelectorAll('main section[id]');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          document.querySelectorAll('.nav-link').forEach(link => {
+            link.classList.toggle('active', link.getAttribute('href') === '#' + entry.target.id);
+          });
+        }
+      });
+    }, { rootMargin: '-20% 0px -70% 0px' });
+    sections.forEach(section => observer.observe(section));
+  </script>
+</body>
+</html>
