@@ -1,69 +1,33 @@
-
 const ParkingFloor = require("./parkingFloor.model");
 const ParkingLot = require("../parking-lot/parkingLot.model");
+const createError = require("../../utils/createError");
 
-const createParkingFloor = async (floorData) => {
-  // Check parking lot existence
-  const parkingLot = await ParkingLot.findById(
-    floorData.parkingLotId
-  );
-
-  if (!parkingLot) {
-    const error = new Error("Parking lot not found");
-    error.statusCode = 404;
-    throw error;
+const createParkingFloor = async (data) => {
+  const lot = await ParkingLot.findById(data.parkingLotId);
+  if (!lot) throw createError("Parking lot not found", 404);
+  if (!lot.isActive) throw createError("Parking lot is inactive", 400);
+  if (data.floorNumber >= lot.totalFloors) {
+    throw createError(`Floor number must be between 0 and ${lot.totalFloors - 1}`, 400);
   }
-
-  // Check parking lot status
-  if (!parkingLot.isActive) {
-    const error = new Error("Parking lot is inactive");
-    error.statusCode = 400;
-    throw error;
-  }
-
-  // Check floor limit
-  if (floorData.floorNumber >= parkingLot.totalFloors) {
-    const error = new Error("Floor number exceeds parking lot floor limit");
-    error.statusCode = 400;
-    throw error;
-  }
-
-  // Check duplicate floor
-  const existingFloor = await ParkingFloor.findOne({
-    parkingLotId: floorData.parkingLotId,
-    floorNumber: floorData.floorNumber,
-  });
-
-  if (existingFloor) {
-    const error = new Error("Floor already exists in this parking lot");
-    error.statusCode = 409;
-    throw error;
-  }
-
-  // Create floor
   try {
-    return await ParkingFloor.create(floorData);
+    return await ParkingFloor.create(data);
   } catch (error) {
-    // Handle simultaneous duplicate creation requests
-    if (error.code === 11000) {
-      const duplicateError = new Error("Floor already exists in this parking lot");
-      duplicateError.statusCode = 409;
-      throw duplicateError;
-    }
-
+    if (error.code === 11000) throw createError("Floor number already exists in this parking lot", 409);
     throw error;
   }
 };
 
 const getAllParkingFloors = async (parkingLotId) => {
   const filter = parkingLotId ? { parkingLotId } : {};
-
-  return await ParkingFloor.find(filter)
+  return ParkingFloor.find(filter)
     .populate("parkingLotId", "parkingLotCode name")
-    .sort({ floorNumber: 1 });
+    .sort({ parkingLotId: 1, floorNumber: 1 });
 };
 
-module.exports = {
-  createParkingFloor,
-  getAllParkingFloors,
+const getParkingFloorById = async (id) => {
+  const floor = await ParkingFloor.findById(id).populate("parkingLotId", "name parkingLotCode");
+  if (!floor) throw createError("Parking floor not found", 404);
+  return floor;
 };
+
+module.exports = { createParkingFloor, getAllParkingFloors, getParkingFloorById };

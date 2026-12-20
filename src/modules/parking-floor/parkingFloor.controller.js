@@ -1,41 +1,17 @@
+const service = require("./parkingFloor.service");
+const asyncHandler = require("../../utils/asyncHandler");
 
-const parkingFloorService = require("./parkingFloor.service");
+exports.createParkingFloor = asyncHandler(async (req, res) => {
+  const data = await service.createParkingFloor(req.body);
+  res.status(201).json({ success: true, message: "Parking floor created successfully", data });
+});
 
-const createParkingFloor = async (req, res, next) => {
-  try {
-    const floor = await parkingFloorService.createParkingFloor(
-      req.body
-    );
+exports.getAllParkingFloors = asyncHandler(async (req, res) => {
+  const data = await service.getAllParkingFloors(req.query.parkingLotId);
+  res.status(200).json({ success: true, message: "Parking floors retrieved successfully", data });
+});
 
-    return res.status(201).json({
-      success: true,
-      message: "Parking floor created successfully",
-      data: floor,
-    });
-  } catch (error) {
-    next(error);
-  }
-};
-
-const getAllParkingFloors = async (req, res, next) => {
-  try {
-    const { parkingLotId } = req.query;
-
-    const floors = await parkingFloorService.getAllParkingFloors(
-      parkingLotId
-    );
-
-    return res.status(200).json({
-      success: true,
-      message: "Parking floors retrieved successfully",
-      data: floors,
-    });
-  } catch (error) {
-    next(error);
-  }
-};
-
-module.exports = {
-  createParkingFloor,
-  getAllParkingFloors,
-};
+exports.getParkingFloorById = asyncHandler(async (req, res) => {
+  const data = await service.getParkingFloorById(req.params.id);
+  res.status(200).json({ success: true, message: "Parking floor retrieved successfully", data });
+});

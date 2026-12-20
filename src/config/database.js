@@ -1,17 +1,13 @@
-const mongoose = require('mongoose');
+const mongoose = require("mongoose");
 
-const dbConnection = async () => {
-  const url = process.env.MONGO_URL;
-
-  if (!url) {
-    throw new Error('MONGO_URL is not defined');
+const connectDB = async () => {
+  try {
+    const connection = await mongoose.connect(process.env.MONGO_URI);
+    console.log(`MongoDB connected: ${connection.connection.host}`);
+  } catch (error) {
+    console.error("MongoDB connection failed:", error.message);
+    process.exit(1);
   }
-
-  const connection = await mongoose.connect(url);
-
-  console.log(`MongoDB connected: ${connection.connection.host}`);
-
-  return connection;
 };
 
-module.exports = dbConnection;
+module.exports = connectDB;

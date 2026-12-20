@@ -1,25 +1,11 @@
+const router = require("express").Router();
+const controller = require("./parkingLot.controller");
+const validate = require("../../middleware/validateRequest");
+const { createParkingLotSchema, updateParkingLotSchema } = require("./parkingLot.validation");
 
-const express = require("express");
-const router = express.Router();
-
-const parkingLotController = require("./parkingLot.controller");
-
-const validateRequest = require("../../middleware/validateRequest");
-const {
-  createParkingLotSchema,
-} = require("./parkingLot.validation");
-
-// Create Parking Lot
-router.post(
-  "/",
-  validateRequest(createParkingLotSchema),
-  parkingLotController.createParkingLot
-);
-
-// Get All Parking Lots
-router.get(
-  "/",
-  parkingLotController.getAllParkingLots
-);
+router.post("/", validate(createParkingLotSchema), controller.createParkingLot);
+router.get("/", controller.getAllParkingLots);
+router.get("/:id", controller.getParkingLotById);
+router.patch("/:id", validate(updateParkingLotSchema), controller.updateParkingLot);
 
 module.exports = router;
