@@ -1,3 +1,4 @@
+const mongoose = require("mongoose");
 const ParkingSpot = require("./parkingSpot.model");
 const ParkingFloor = require("../parking-floor/parkingFloor.model");
 const ParkingLot = require("../parking-lot/parkingLot.model");
@@ -85,20 +86,42 @@ const updateParkingSpot = async (id, data) => {
   return spot;
 };
 
+
 const getAvailability = async (parkingLotId) => {
   const match = {};
-  if (parkingLotId) match.parkingLotId = parkingLotId;
+
+  if (parkingLotId) {
+    if (!mongoose.isValidObjectId(parkingLotId)) {
+      throw createError("Invalid parking lot ID", 400);
+    }
+
+    match.parkingLotId = new mongoose.Types.ObjectId(parkingLotId);
+  }
+
   return ParkingSpot.aggregate([
-    { $match: match },
+    {
+      $match: match
+    },
     {
       $group: {
-        _id: { spotType: "$spotType", status: "$status" },
-        count: { $sum: 1 }
+        _id: {
+          spotType: "$spotType",
+          status: "$status"
+        },
+        count: {
+          $sum: 1
+        }
       }
     },
-    { $sort: { "_id.spotType": 1, "_id.status": 1 } }
+    {
+      $sort: {
+        "_id.spotType": 1,
+        "_id.status": 1
+      }
+    }
   ]);
 };
+
 
 module.exports = {
   createParkingSpot,
